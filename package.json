@@ -1,6 +1,6 @@
 {
   "name": "vu-pour-trakt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Chrome extension: see and mark watched episodes on Trakt from the sites you choose.",
   "license": "MIT",

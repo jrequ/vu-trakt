@@ -258,6 +258,16 @@ const html = (u) => {
   await st(tick('mob-psycho-100', 3), 'unseen');
   await st(tick('inconnu-zzz', 5), 'unknown');
   console.log('ok accueil, requetes:', reqs.length);
+  // langue absente de l'adresse : même série, donc même état que la VF
+  const bare = page.locator(`a[href="${O}/anime/psyren/psyren-09/"] .vu-tick`);
+  await page.evaluate((href) => {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = '09';
+    document.body.prepend(link);
+  }, `${O}/anime/psyren/psyren-09/`);
+  await st(bare, 'seen');
+  console.log('ok sans langue');
   // marquer depuis la liste sans naviguer ; double clic => un seul visionnage
   const n0 = reqs.filter((r) => r[1] == '/sync/history').length;
   await tick('psyren', 10).dblclick();

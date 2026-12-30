@@ -38,6 +38,8 @@ Open **Settings > Add a site** and paste two addresses from the same series. The
 | `{lang}`   | `vostfr`, `vf`, `vo`, `sub`, `dub`…   |
 | `{*}`      | anything except `/`, `?`, `#` and `&` |
 
+`-{lang}` is optional: `my-series-07/` is recognised too, for sites that sometimes leave the language out. Dubbed and subtitled versions share the same watched state.
+
 For a regular expression, start with `re:` and name the groups `(?<series>…)`, `(?<ep>…)` and, if needed, `(?<season>…)`.
 
 ### Example

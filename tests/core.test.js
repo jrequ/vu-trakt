@@ -89,3 +89,16 @@ t('french wildcard names still work', () => {
   a.deepEqual(C.validatePattern('/anime/{nope}/'), ['errWildcard', '{nope}']);
   a.deepEqual(C.validatePattern('/anime/{ep}/'), ['errPatternMissing', '{series}']);
 });
+
+t('the language may be missing from the address', () => {
+  const c = (path) => {
+    const r = C.classify(S, B + path);
+    return r && [r.type, r.key, r.ep];
+  };
+  a.deepEqual(c('foo/foo-07/'), ['episode', 'foo', 7]);
+  a.deepEqual(c('foo-vf/foo-07-vf/'), ['episode', 'foo', 7]);
+  a.deepEqual(c('foo-2/foo-2-10/'), ['episode', 'foo-2', 10]);
+  a.deepEqual(c('foo-2/foo-2-10-vostfr-2/'), ['episode', 'foo-2', 10]);
+  a.equal(c('foo-2/foo-2-film-vostfr/'), null);
+  a.equal(c('foo-2/foo-2/'), null);
+});

@@ -89,6 +89,19 @@
 
   const stripLang = (slug) => slug.replace(new RegExp(`[-_ ]+(?:${LANGS})$`, 'i'), '');
 
+  // Certains sites oublient la langue sur une partie des épisodes : « foo-07/ » au lieu de « foo-07-vostfr/ ».
+  // On réessaie sans elle. L'adresse doit alors finir juste après le numéro, pour ne pas lire « foo-2-film » comme l'épisode 2.
+  function runWithoutLang(pattern, url) {
+    if (!pattern || pattern.startsWith('re:')) return null;
+    const shorter = pattern.replace(/[-_]\{(?:lang|langue)\}(?:\{\*\})?/i, '');
+    if (shorter === pattern) return null;
+    const m = run(shorter, url);
+    const name = m && (m.groups.series || m.groups.serie);
+    // « foo-2/foo-2/ » : le nombre est celui de la série, pas un épisode.
+    const last = url.pathname.split('/').filter(Boolean).pop();
+    return name && stripLang(last.toLowerCase()) !== stripLang(name.toLowerCase()) ? m : null;
+  }
+
   // -> null | { type, slug, key, season, ep }
   function classify(site, href) {
     let url;
@@ -99,7 +112,7 @@
     }
     if (!/^https?:$/.test(url.protocol) || !hostMatches(site, url.hostname)) return null;
     let type = 'episode';
-    let m = run(site.episodePattern, url);
+    let m = run(site.episodePattern, url) || runWithoutLang(site.episodePattern, url);
     if (!m) {
       type = 'series';
       m = run(site.seriesPattern, url);
