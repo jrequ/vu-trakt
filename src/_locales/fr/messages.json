@@ -502,5 +502,26 @@
   },
   "disclaimer": {
     "message": "Cette extension utilise Trakt mais n’est ni approuvée ni certifiée par Trakt."
+  },
+  "followBehind": {
+    "message": "Suivie : il reste des épisodes à voir"
+  },
+  "followCurrent": {
+    "message": "Suivie : à jour"
+  },
+  "unfollow": {
+    "message": "Masquer le marqueur"
+  },
+  "followAgain": {
+    "message": "Afficher le marqueur"
+  },
+  "displayTitle": {
+    "message": "Affichage"
+  },
+  "showFollow": {
+    "message": "Repérer les séries suivies"
+  },
+  "showFollowHint": {
+    "message": "Un marque-page à côté du titre dès qu’un épisode est vu : plein s’il en reste à voir, vide si vous êtes à jour."
   }
 }

@@ -297,6 +297,18 @@
     return null;
   }
 
+  // Série suivie = au moins un épisode vu. 'behind' : un épisode déjà diffusé reste à voir après le dernier vu.
+  // 'current' : à jour. null : pas commencée. seen : { 'saison:épisode': … }, eps : résultats de resolve().
+  function followState(mapping, structure, eps, seen, now = Date.now()) {
+    const whole = mapping.season === 'abs' || eps.some((e) => e && e.s !== mapping.season);
+    const list = whole
+      ? flat(structure)
+      : flat(structure.filter((s) => s.n === mapping.season)).filter((e) => e.n >= mapping.first);
+    const last = list.findLastIndex((e) => seen[`${e.s}:${e.n}`]);
+    if (last < 0) return null;
+    return list.slice(last + 1).some((e) => e.a && Date.parse(e.a) <= now) ? 'behind' : 'current';
+  }
+
   // Trakt regroupe souvent plusieurs « saisons » d'un anime dans une seule :
   // on coupe la liste à chaque pause de diffusion de plus de 45 jours.
   function runs(eps) {
@@ -339,6 +351,7 @@
     similarity,
     splitTitle,
     resolve,
+    followState,
     runs,
     placeSeason,
   };

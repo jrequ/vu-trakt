@@ -273,6 +273,13 @@
             m.sure &&
               e?.seen &&
               h('button', { class: 'b', disabled: busy, onclick: () => mark(g, [ep], false) }, tr('removeSeen')),
+            m.sure &&
+              (g.data.follow || g.data.muted) &&
+              h(
+                'button',
+                { class: 'b', onclick: () => this.save(g, { do: 'mute', muted: !g.data.muted }) },
+                g.data.muted ? tr('followAgain') : tr('unfollow'),
+              ),
             change(m.sure ? tr('changeShow') : tr('fix')),
           ),
         );

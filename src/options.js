@@ -126,8 +126,8 @@ async function sites() {
       const del = el('button', { type: 'button', textContent: tr('delete') });
       del.onclick = async () => {
         if (!confirm(tr('confirmDelete', s.name))) return;
-        const maps = (await readAll(`map:${s.id}:`)).map(([k]) => k);
-        await chrome.storage.sync.remove([key, ...maps]);
+        const linked = [...(await readAll(`map:${s.id}:`)), ...(await readAll(`mute:${s.id}:`))].map(([k]) => k);
+        await chrome.storage.sync.remove([key, ...linked]);
         chrome.permissions.remove({ origins: origins(s.hosts) }).catch(() => {});
       };
       return el(
@@ -338,6 +338,8 @@ $('file').onchange = async () => {
         ([k, v]) =>
           (k.startsWith('site:') && okSite(v)) ||
           (k.startsWith('map:') && okMap(v)) ||
+          (k.startsWith('mute:') && v === true) ||
+          (k === 'showFollow' && typeof v === 'boolean') ||
           (k === 'clientId' && typeof v === 'string'),
       ),
     );
@@ -372,6 +374,7 @@ async function languages() {
   );
   $('language').value = list.some((l) => l.code === language) ? language : '';
 }
+$('showFollow').onchange = () => chrome.storage.sync.set({ showFollow: $('showFollow').checked });
 $('language').onchange = () => chrome.storage.sync.set({ language: $('language').value });
 
 async function init() {
@@ -379,6 +382,7 @@ async function init() {
   globalThis.VuI18n.apply();
   document.title = `${tr('settings')} · ${tr('appName')}`;
   languages();
+  $('showFollow').checked = (await chrome.storage.sync.get('showFollow')).showFollow !== false;
   ask({ do: 'redirect' }).then((u) => {
     $('redirect').textContent = u;
   });

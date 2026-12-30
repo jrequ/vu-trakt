@@ -5,6 +5,7 @@ A Chrome extension that shows and marks watched episodes on [Trakt](https://app.
 - **In lists:** a checkbox next to each episode, ticked when you have watched it.
 - **On an episode page:** a button in the bottom right corner to mark it as watched, mark “1 to N”, or remove it.
 - **On a series page:** your progress and a link to the next episode.
+- **At a glance:** a bookmark next to the title of each show you follow, filled when episodes are left to watch and empty when you are up to date. You can hide it for one show or turn it off in the settings.
 - **On all your devices:** your history is stored in your Trakt account.
 - **In your language:** English and French are included, and [adding another](#add-a-language) takes one file.
 

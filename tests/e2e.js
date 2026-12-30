@@ -268,6 +268,46 @@ const html = (u) => {
   }, `${O}/anime/psyren/psyren-09/`);
   await st(bare, 'seen');
   console.log('ok sans langue');
+  // marqueur des séries suivies
+  const follow = (s) => page.locator(`h3 a[href="${O}/anime/${s}/"] .vu-follow`);
+  await st(follow('psyren'), 'behind');
+  await st(follow('psyren-vf'), 'behind');
+  await st(follow('mob-psycho-100'), 'none');
+  await st(follow(RS), 'none');
+  a.equal(await page.locator('.vu-follow').count(), 6); // un par titre, aucun sur les vignettes
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/follow.png' });
+  seen[2].add('1:12');
+  stamp++;
+  await sw.evaluate(() => chrome.storage.local.remove(['activity']));
+  await page.reload();
+  await st(follow('psyren'), 'current');
+  if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/follow2.png' });
+  seen[2].delete('1:12');
+  stamp++;
+  await sw.evaluate(() => chrome.storage.local.remove(['activity']));
+  await page.reload();
+  await st(follow('psyren'), 'behind');
+  // cocher un épisode suffit pour suivre une série
+  await tick('mob-psycho-100', 2).click();
+  await st(follow('mob-psycho-100'), 'behind');
+  await tick('mob-psycho-100', 2).click();
+  await tick('mob-psycho-100', 2).click();
+  await st(follow('mob-psycho-100'), 'none');
+  // masquer une série abandonnée, puis tout le marqueur
+  await page.goto(`${O}/anime/psyren/`);
+  await pill().locator('.more').last().click();
+  await page.locator('vu-widget').getByText('Hide the marker').click();
+  await page.locator('vu-widget').getByText('Show the marker').waitFor();
+  await page.goto(O + '/');
+  await st(tick('psyren', 9), 'seen');
+  await st(follow('psyren'), 'none');
+  await sw.evaluate(() => chrome.storage.sync.remove('mute:example:psyren'));
+  await op.locator('#showFollow').uncheck();
+  await page.waitForTimeout(500);
+  a.equal(await page.locator('.vu-follow').count(), 0);
+  await op.locator('#showFollow').check();
+  await st(follow('psyren'), 'behind');
+  console.log('ok marqueur');
   // marquer depuis la liste sans naviguer ; double clic => un seul visionnage
   const n0 = reqs.filter((r) => r[1] == '/sync/history').length;
   await tick('psyren', 10).dblclick();

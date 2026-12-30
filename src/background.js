@@ -215,6 +215,7 @@ async function autoMatch(site, req) {
   };
 }
 
+const muteKey = (siteId, key) => `mute:${siteId}:${key}`;
 const manualKey = (site, key) => `map:${site.id}:${key}`;
 const autoKey = (site, key) => `auto:${site.id}:${key}`;
 
@@ -256,7 +257,8 @@ async function series(req, force) {
     e.seen = !!at;
     e.at = typeof at === 'string' ? at : null;
   }
-  return { mapping, eps };
+  const muted = !!(await sync.get(muteKey(req.siteId, req.key)));
+  return { mapping, eps, muted, follow: C.followState(mapping, struct, Object.values(eps), seen) };
 }
 
 let markChain = Promise.resolve();
@@ -312,6 +314,8 @@ function mark(req) {
         e.at = req.seen ? stamp : null;
       }
     }
+    const seen = (await local.get(pk))?.seen;
+    if (seen) now.follow = C.followState(now.mapping, await structure(id), Object.values(now.eps), seen);
     return now;
   });
   markChain = p.catch(() => {});
@@ -346,6 +350,12 @@ const handlers = {
       sure: true,
       ...(loose ? { mode: 'auto', loose } : { mode: 'manual' }),
     });
+  },
+  // Série abandonnée : on cache son marqueur sans toucher à l'historique.
+  async mute(m) {
+    const site = await siteOf(m.siteId);
+    if (m.muted) await sync.set(muteKey(site.id, m.key), true);
+    else await chrome.storage.sync.remove(muteKey(site.id, m.key));
   },
   async account() {
     const { token, expired, user } = await chrome.storage.local.get(['token', 'expired', 'user']);
@@ -387,6 +397,7 @@ const FROM_PAGES = new Set([
   'structure',
   'setMapping',
   'confirm',
+  'mute',
   'openOptions',
 ]);
 

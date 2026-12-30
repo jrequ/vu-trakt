@@ -502,5 +502,26 @@
   },
   "disclaimer": {
     "message": "This extension uses Trakt but is not endorsed or certified by Trakt."
+  },
+  "followBehind": {
+    "message": "Following: there are episodes left to watch"
+  },
+  "followCurrent": {
+    "message": "Following: up to date"
+  },
+  "unfollow": {
+    "message": "Hide the marker"
+  },
+  "followAgain": {
+    "message": "Show the marker"
+  },
+  "displayTitle": {
+    "message": "Display"
+  },
+  "showFollow": {
+    "message": "Mark the shows I follow"
+  },
+  "showFollowHint": {
+    "message": "A bookmark next to the title once you have watched an episode: filled if some are left, empty if you are up to date."
   }
 }

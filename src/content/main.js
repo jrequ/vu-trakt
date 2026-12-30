@@ -2,7 +2,7 @@
 (() => {
   const C = globalThis.VuCore;
   const { tr } = globalThis.VuI18n;
-  const { h, icon, CHECK, CROSS, HELP } = globalThis.VuDom;
+  const { h, icon, CHECK, CROSS, HELP, BOOKMARK } = globalThis.VuDom;
   // Déjà actif sur cette page ? (l'injection manuelle et l'injection auto peuvent se croiser)
   if (globalThis.__vuAlive && globalThis.__vuAlive()) return;
   let alive = true;
@@ -14,17 +14,18 @@
     }
   };
   globalThis.__vuAlive = here;
-  document.querySelectorAll('.vu-tick, vu-widget').forEach((e) => e.remove());
+  document.querySelectorAll('.vu-tick, .vu-follow, vu-widget').forEach((e) => e.remove());
 
   const state = {
     site: null, // réglages du site courant
     page: null, // classification de l'URL courante
     href: '',
     lastLoad: 0,
+    showFollow: true,
     blocker: null, // erreur qui concerne tout le site (compte non connecté…)
     groups: new Map(), // key -> { key, slug, season, hint, eps:Set, ticks:Set, data, error, loading }
   };
-  const links = new WeakMap(); // <a> -> { href, tick }
+  let links = new WeakMap(); // <a> -> { href, node, set }
 
   async function ask(msg) {
     let r;
@@ -53,10 +54,11 @@
         hint: '',
         eps: new Set(),
         ticks: new Set(),
+        marks: new Set(),
         data: null,
         error: null,
         loading: false,
-        asked: '',
+        asked: null, // épisodes déjà demandés ; '' = série sans épisode affiché
       };
       state.groups.set(c.key, g);
     }
@@ -77,13 +79,23 @@
       g.hint = text;
   };
 
+  // Lien qui affiche le titre d'une autre série : ni vignette, ni « Voir plus », ni retour à la série en cours.
+  function isTitle(a, c) {
+    const text = a.textContent.trim();
+    if (!/\p{L}/u.test(text) || state.page?.key === c.key) return false;
+    return (
+      !!a.closest('h1, h2, h3, h4, h5, h6') || C.similarity(text, C.stripLang(c.slug).replace(/[-_]+/g, ' ')) >= 0.5
+    );
+  }
+
   function scan() {
     if (!here()) return stop();
     if (location.href !== state.href) {
       state.href = location.href;
       state.page = C.classify(state.site, state.href);
       state.groups.clear();
-      document.querySelectorAll('.vu-tick').forEach((t) => t.remove());
+      links = new WeakMap();
+      document.querySelectorAll('.vu-tick, .vu-follow').forEach((t) => t.remove());
       widget.close();
     }
     if (state.page) {
@@ -94,27 +106,33 @@
     }
     for (const a of document.querySelectorAll('a[href]')) {
       const known = links.get(a);
-      if (known && known.href === a.href && (!known.tick || (known.tick.isConnected && a.contains(known.tick))))
+      if (known && known.href === a.href && (!known.node || (known.node.isConnected && a.contains(known.node))))
         continue;
-      if (known?.tick) {
-        known.tick.remove();
-        known.group.ticks.delete(known.tick);
+      if (known?.node) {
+        known.node.remove();
+        known.set.delete(known.node);
       }
       const c = C.classify(state.site, a.href);
-      const rec = { href: a.href, tick: null };
+      const rec = { href: a.href, node: null, set: null };
       links.set(a, rec);
       if (!c) continue;
       if (c.type === 'series') {
         if (state.groups.has(c.key) || /\D/.test(a.textContent.trim())) setHint(groupFor(c), a.textContent);
+        if (state.showFollow && isTitle(a, c)) {
+          const g = groupFor(c);
+          rec.set = g.marks;
+          rec.node = makeMark(g);
+          a.prepend(rec.node);
+        }
         continue;
       }
       // Seuls les liens qui affichent le numéro reçoivent une case : ni vignette, ni « Suivant », ni « Dernier EP ».
       if (!new RegExp(`(^|\\D)0*${c.ep}(\\D|$)`).test(a.textContent)) continue;
       const g = groupFor(c);
       g.eps.add(c.ep);
-      rec.group = g;
-      rec.tick = makeTick(g, c.ep);
-      a.prepend(rec.tick);
+      rec.set = g.ticks;
+      rec.node = makeTick(g, c.ep);
+      a.prepend(rec.node);
     }
     for (const g of state.groups.values()) if (g.eps.size || (state.page && state.page.key === g.key)) load(g);
     widget.render();
@@ -142,7 +160,7 @@
 
   const reload = (g) => load(g, true);
   function reloadAll() {
-    for (const g of state.groups.values()) if (g.asked || g.error) load(g, true);
+    for (const g of state.groups.values()) if (g.asked !== null) load(g, true);
   }
 
   // ---------- Cases dans les listes ----------
@@ -188,8 +206,26 @@
     t.replaceChildren(icon(s === 'undo' ? CROSS : s === 'unknown' || s === 'unsure' ? HELP : CHECK));
   }
 
+  // Marque-page devant le titre des séries suivies : plein s'il reste à voir, vide si on est à jour.
+  function makeMark(g) {
+    const m = h('span', { class: 'vu-follow', role: 'img' });
+    m.append(icon(BOOKMARK));
+    g.marks.add(m);
+    paintMark(g, m);
+    return m;
+  }
+
+  function paintMark(g, m) {
+    const s = g.data && !g.data.muted && g.data.mapping?.sure ? g.data.follow || 'none' : 'none';
+    if (m.dataset.s === s) return;
+    m.dataset.s = s;
+    m.title = s === 'none' ? '' : s === 'behind' ? tr('followBehind') : tr('followCurrent');
+    m.setAttribute('aria-label', m.title);
+  }
+
   function paint(g) {
     for (const t of g.ticks) paintTick(g, t);
+    for (const m of g.marks) paintMark(g, m);
     widget.render();
   }
 
@@ -224,7 +260,7 @@
     paint(g);
     try {
       const data = await ask(request(g, { do: 'mark', eps, seen }));
-      g.data = { mapping: data.mapping, eps: { ...g.data?.eps, ...data.eps } };
+      g.data = { ...data, eps: { ...g.data?.eps, ...data.eps } };
       g.error = null;
     } catch (e) {
       widget.message = e.message;
@@ -252,7 +288,11 @@
     }
   };
   const onStorage = (changes, area) => {
-    if (area === 'sync' && Object.keys(changes).some((k) => k.startsWith('site:') || k === 'language')) start();
+    if (
+      area === 'sync' &&
+      Object.keys(changes).some((k) => k.startsWith('site:') || k === 'language' || k === 'showFollow')
+    )
+      start();
     else if (state.site && area === 'sync' && Object.keys(changes).some((k) => k.startsWith(`map:${state.site.id}:`))) {
       for (const k of Object.keys(changes)) {
         const g = state.groups.get(k.slice(`map:${state.site.id}:`.length));
@@ -289,11 +329,13 @@
     observer.disconnect();
     state.href = '';
     state.groups.clear();
+    links = new WeakMap();
     state.blocker = null;
-    document.querySelectorAll('.vu-tick').forEach((t) => t.remove());
+    document.querySelectorAll('.vu-tick, .vu-follow').forEach((t) => t.remove());
     widget.close();
     widget.host?.remove();
     state.site = next || null;
+    state.showFollow = all.showFollow !== false;
     if (!state.site) return;
     observer.observe(document.documentElement, { childList: true, subtree: true });
     scan();

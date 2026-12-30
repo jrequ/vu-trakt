@@ -62,3 +62,33 @@
   opacity: 0.45 !important;
   cursor: progress !important;
 }
+
+.vu-follow {
+  all: initial !important;
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-inline-end: 6px !important;
+  vertical-align: -2px !important;
+  flex: none !important;
+  cursor: inherit !important;
+}
+.vu-follow[data-s='none'] {
+  display: none !important;
+}
+.vu-follow svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 1.8 !important;
+  stroke-linejoin: round !important;
+}
+/* la forme change aussi, pas seulement la couleur */
+.vu-follow[data-s='behind'] svg {
+  fill: #ea580c !important;
+  stroke: #ea580c !important;
+}
+.vu-follow[data-s='current'] svg {
+  fill: none !important;
+  stroke: #16a34a !important;
+}

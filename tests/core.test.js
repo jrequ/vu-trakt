@@ -102,3 +102,25 @@ t('the language may be missing from the address', () => {
   a.equal(c('foo-2/foo-2-film-vostfr/'), null);
   a.equal(c('foo-2/foo-2/'), null);
 });
+
+t('followed shows', () => {
+  const day = 864e5;
+  const now = Date.UTC(2026, 11, 30);
+  const eps = (n, first, start) =>
+    Array.from({ length: n }, (_, i) => ({ n: first + i, a: new Date(start + i * 7 * day).toISOString() }));
+  // Saison 1 diffusée ; saison 2 : 3 épisodes sortis, le 4e à venir.
+  const show = [
+    { n: 1, eps: eps(12, 1, now - 400 * day) },
+    { n: 2, eps: eps(4, 1, now - 15 * day) },
+  ];
+  const f = (map, resolved, seen) => C.followState(map, show, resolved, seen, now);
+  const s2 = { season: 2, first: 1 };
+  a.equal(f(s2, [], {}), null);
+  a.equal(f(s2, [], { '1:12': 1 }), null); // une autre saison ne compte pas
+  a.equal(f(s2, [], { '2:1': 1 }), 'behind');
+  a.equal(f(s2, [], { '2:3': 1 }), 'current'); // le 4e n'est pas encore sorti ; un trou avant n'y change rien
+  a.equal(f({ season: 1, first: 1 }, [{ s: 1 }], { '1:12': 1 }), 'current');
+  a.equal(f({ season: 1, first: 1 }, [{ s: 2 }], { '1:12': 1 }), 'behind'); // numérotation continue
+  a.equal(f({ season: 'abs' }, [], { '1:12': 1 }), 'behind');
+  a.equal(f({ season: 1, first: 7 }, [], { '1:6': 1 }), null); // vu dans la partie précédente
+});
