@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Vu!</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/48.png" width="40" height="40" alt="" />
+        <h1 data-i18n="appName"></h1>
+        <label class="language"
+          ><span data-i18n="language"></span
+          ><select id="language"></select
+        ></label>
+      </header>
+
+      <section id="account">
+        <h2 data-i18n="accountTitle"></h2>
+        <div id="connected" class="row" hidden>
+          <p id="who"></p>
+          <button id="logout" data-i18n="disconnect"></button>
+        </div>
+        <div id="setup" style="display: flex; flex-direction: column; gap: 16px" hidden>
+          <p class="dim" data-i18n="setupIntro"></p>
+          <ol>
+            <li data-i18n="setupStep1">
+              <a href="https://developer.trakt.tv/apps" target="_blank" rel="noopener">developer.trakt.tv/apps</a>
+            </li>
+            <li>
+              <span data-i18n="setupStep2"></span> <code id="redirect"></code>
+              <button id="copy" class="link" data-i18n="copy"></button>
+            </li>
+            <li data-i18n="setupStep3"></li>
+          </ol>
+          <label class="field"
+            ><span>Client ID</span><input id="clientId" type="text" autocomplete="off" spellcheck="false"
+          /></label>
+          <div class="row">
+            <button id="login" class="main" data-i18n="connectTrakt"></button>
+            <button id="device" class="link" data-i18n="deviceSignIn"></button>
+          </div>
+        </div>
+        <div id="deviceBox" class="note" hidden>
+          <p data-i18n="deviceOpen"><a id="deviceUrl" target="_blank" rel="noopener"></a></p>
+          <p id="deviceCode" class="code"></p>
+          <p class="dim" data-i18n="deviceWait"></p>
+        </div>
+        <p id="accountMsg" class="note" role="status"></p>
+      </section>
+
+      <section>
+        <div class="row" style="justify-content: space-between">
+          <h2 data-i18n="sitesTitle"></h2>
+          <button id="add" data-i18n="addSite"></button>
+        </div>
+        <div id="sites" class="items"></div>
+        <form id="editor" class="editor" hidden novalidate>
+          <h2 id="edTitle"></h2>
+          <label class="field"
+            ><span data-i18n="exampleSeries"></span
+            ><input id="exSeries" type="url" data-i18n-placeholder="exampleSeriesUrl"
+          /></label>
+          <label class="field"
+            ><span data-i18n="exampleEpisode"></span
+            ><input id="exEpisode" type="url" data-i18n-placeholder="exampleEpisodeUrl" /><small
+              data-i18n="exampleHint"
+            ></small
+          ></label>
+          <div class="row"><button type="button" id="detect" data-i18n="detect"></button></div>
+          <label class="field"><span data-i18n="siteName"></span><input id="name" type="text" /></label>
+          <label class="field"
+            ><span data-i18n="domains"></span><input id="hosts" type="text" placeholder="site.tv, site.cx" /><small
+              data-i18n="domainsHint"
+            ></small
+          ></label>
+          <label class="field"
+            ><span data-i18n="seriesPattern"></span><input id="pSeries" type="text" spellcheck="false"
+          /></label>
+          <label class="field"
+            ><span data-i18n="episodePattern"></span><input id="pEpisode" type="text" spellcheck="false" /><small
+              data-i18n="patternHint"
+            ></small
+          ></label>
+          <label class="check"
+            ><input id="anime" type="checkbox" /><span
+              ><span data-i18n="animeSite"></span><br /><small class="dim" data-i18n="animeHint"></small></span
+          ></label>
+          <div id="test" class="note" role="status"></div>
+          <div class="row">
+            <button type="submit" class="main" data-i18n="save"></button>
+            <button type="button" id="cancel" data-i18n="cancel"></button>
+          </div>
+        </form>
+        <p id="siteMsg" class="note" role="status"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="mapsTitle"></h2>
+        <p class="dim" data-i18n="mapsHint"></p>
+        <div id="maps" class="items"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="backupTitle"></h2>
+        <p class="dim" data-i18n="backupHint"></p>
+        <div class="row">
+          <button id="export" data-i18n="export"></button>
+          <button id="import" data-i18n="import"></button>
+          <button id="purge" class="link" data-i18n="clearCache"></button>
+          <input id="file" type="file" accept="application/json" hidden />
+        </div>
+        <p id="saveMsg" class="note" role="status"></p>
+      </section>
+      <p class="dim" data-i18n="disclaimer"></p>
+    </main>
+    <script src="lib/i18n.js"></script>
+    <script src="lib/core.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

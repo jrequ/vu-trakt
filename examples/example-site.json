@@ -1,0 +1,15 @@
+{
+  "app": "vu-pour-trakt",
+  "version": 1,
+  "data": {
+    "site:example": {
+      "id": "example",
+      "name": "Example site",
+      "hosts": ["example.com"],
+      "seriesPattern": "/anime/{series}/",
+      "episodePattern": "/anime/{series}/{*}-{ep}-{lang}{*}/",
+      "anime": true,
+      "enabled": true
+    }
+  }
+}

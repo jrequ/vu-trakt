@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_appName__",
+  "description": "__MSG_appDescription__",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyrn+6WeZvKgKSNrHMPd1rRAhYb3hq9aWw861ul/Xuc+UUjaXzytEw+ltXHbbn3+OdtKUNyNomqxyxZNcv7V6eH/hJpJMIbOIRITb3yeyj6XS0ix4hbEQh05xaJcLkqJIRsDcyeexc3N/9z9pThKFucrBr0H7cvl7Umm881Yvjujil0LQkumyRPZm3JgV/veto3TbBB8uvh6jgaAT3J5qcfozLl1Ak7EHBFEXUrQUh3c+wRGbIUqczyyYbR+QNACUb0cwoODNdyax+E9cgQKupc5DH/yNf3I9LV+QBO5nMhIdyqiu1qFN08iqBtblxrfmU0fzwViXBqCQYUMl6/Rq/QIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting", "identity", "activeTab"],
+  "host_permissions": ["https://api.trakt.tv/*", "https://auth.trakt.tv/*"],
+  "optional_host_permissions": ["*://*/*"]
+}

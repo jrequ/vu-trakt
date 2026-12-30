@@ -1,0 +1,506 @@
+{
+  "languageCode": {
+    "message": "en"
+  },
+  "languageName": {
+    "message": "English"
+  },
+  "appName": {
+    "message": "Vu! for Trakt"
+  },
+  "appDescription": {
+    "message": "See and mark watched episodes on Trakt, right from the sites you choose."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Browser language"
+  },
+  "errSiteGone": {
+    "message": "This site is no longer in your settings."
+  },
+  "errPickShow": {
+    "message": "Pick the matching Trakt show first."
+  },
+  "errEpisodeMissing": {
+    "message": "This episode does not exist on Trakt (yet) for this season."
+  },
+  "errEpisodeNotFound": {
+    "message": "Trakt could not find this episode."
+  },
+  "errOffline": {
+    "message": "Trakt cannot be reached. Check your internet connection."
+  },
+  "errNoClientId": {
+    "message": "Paste your Trakt Client ID first."
+  },
+  "errSignInStopped": {
+    "message": "Sign-in was interrupted. If Trakt showed an error, check the Client ID and the redirect URL. ($1)"
+  },
+  "errSignInInvalid": {
+    "message": "Invalid sign-in response. Try again."
+  },
+  "errDenied": {
+    "message": "Access was denied on Trakt."
+  },
+  "errNoCode": {
+    "message": "Trakt did not return a code."
+  },
+  "errSignInRefused": {
+    "message": "Trakt refused the sign-in: $1."
+  },
+  "errClientIdRefused": {
+    "message": "Trakt refused this Client ID (error $1)."
+  },
+  "errCodeUnknown": {
+    "message": "Unknown code. Start again."
+  },
+  "errCodeUsed": {
+    "message": "Code already used. Start again."
+  },
+  "errCodeExpired": {
+    "message": "Code expired. Start again."
+  },
+  "errTrakt": {
+    "message": "Trakt returned an error ($1)."
+  },
+  "errNotConnected": {
+    "message": "Connect your Trakt account."
+  },
+  "errSessionExpired": {
+    "message": "Your Trakt session has expired. Sign in again."
+  },
+  "errUnavailable": {
+    "message": "Trakt is unavailable (error $1)."
+  },
+  "errRateLimit": {
+    "message": "Too many requests to Trakt. Try again in $1 s."
+  },
+  "errAppRefused": {
+    "message": "Trakt refuses this application. Check the Client ID."
+  },
+  "errNotFound": {
+    "message": "Not found on Trakt."
+  },
+  "errAccountLimit": {
+    "message": "Your Trakt account limit has been reached."
+  },
+  "errLocked": {
+    "message": "Your Trakt account is locked. Contact Trakt."
+  },
+  "errWildcard": {
+    "message": "unknown wildcard $1"
+  },
+  "errPatternEmpty": {
+    "message": "the pattern is empty"
+  },
+  "errPatternMissing": {
+    "message": "$1 is missing"
+  },
+  "errRegex": {
+    "message": "invalid regular expression ($1)"
+  },
+  "errSeriesUrl": {
+    "message": "The series address must contain its name."
+  },
+  "errNoEpisodeInUrl": {
+    "message": "No episode number found in this address."
+  },
+  "errNoSeriesInUrl": {
+    "message": "No series name found in this address."
+  },
+  "errReload": {
+    "message": "The extension was updated: reload the page."
+  },
+  "errNoAnswer": {
+    "message": "The extension is not responding. Try again."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "tickSeen": {
+    "message": "Episode $1 watched. Click to remove."
+  },
+  "tickUndo": {
+    "message": "Click again to remove it from your Trakt history."
+  },
+  "tickUnseen": {
+    "message": "Mark episode $1 as watched."
+  },
+  "tickUnsure": {
+    "message": "Show to confirm. Click to check."
+  },
+  "tickUnknown": {
+    "message": "Episode or show not found on Trakt. Click to match it."
+  },
+  "accountLocked": {
+    "message": "Trakt account locked"
+  },
+  "connectTrakt": {
+    "message": "Connect Trakt"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "details": {
+    "message": "Details and options"
+  },
+  "retry": {
+    "message": "Try again"
+  },
+  "confirmShow": {
+    "message": "Confirm the show"
+  },
+  "matchShow": {
+    "message": "Match the show"
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "episodeSeen": {
+    "message": "Episode $1 watched"
+  },
+  "episodeUnknown": {
+    "message": "Episode $1 not found"
+  },
+  "markEpisode": {
+    "message": "Mark episode $1 as watched"
+  },
+  "progress": {
+    "message": "$1/$2 watched"
+  },
+  "watchNext": {
+    "message": "Go to episode $1"
+  },
+  "noMatch": {
+    "message": "No matching show found on Trakt. Pick it once and the extension will remember it."
+  },
+  "findShow": {
+    "message": "Find the show"
+  },
+  "onTrakt": {
+    "message": "On Trakt: season $1, episode $2"
+  },
+  "episodeNotMapped": {
+    "message": "Episode $1 does not exist on Trakt (yet) with this match."
+  },
+  "absolute": {
+    "message": "Continuous numbering"
+  },
+  "mappingInfo": {
+    "message": "Episode 1 on the site = season $1, episode $2 on Trakt"
+  },
+  "watchedOn": {
+    "message": "Watched on $1."
+  },
+  "watched": {
+    "message": "Watched."
+  },
+  "checkMatch": {
+    "message": "This match was found automatically. Is it the right show and the right episode?"
+  },
+  "yes": {
+    "message": "Yes, that’s it"
+  },
+  "markSeen": {
+    "message": "Mark as watched"
+  },
+  "markRange": {
+    "message": "Mark 1 to $1 as watched"
+  },
+  "removeSeen": {
+    "message": "Remove from history"
+  },
+  "changeShow": {
+    "message": "Change the show"
+  },
+  "fix": {
+    "message": "Fix it"
+  },
+  "searchPlaceholder": {
+    "message": "Title or Trakt link"
+  },
+  "searching": {
+    "message": "Searching…"
+  },
+  "noResult": {
+    "message": "No results. Try the English or Japanese title, or paste the show’s Trakt link."
+  },
+  "loadingSeasons": {
+    "message": "Loading seasons…"
+  },
+  "noEpisodes": {
+    "message": "Trakt has no episodes for this show yet."
+  },
+  "specials": {
+    "message": "Specials ($1 ep.)"
+  },
+  "season": {
+    "message": "Season $1 ($2 ep.)"
+  },
+  "firstHint": {
+    "message": "Useful when Trakt groups several seasons into one"
+  },
+  "firstEpisode": {
+    "message": "Episode 1 on the site ="
+  },
+  "preview": {
+    "message": "Episode $1 on the site → season $2, episode $3"
+  },
+  "previewMissing": {
+    "message": "Episode $1 on the site → not found on Trakt"
+  },
+  "seasonOnTrakt": {
+    "message": "Season on Trakt"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "pickerTitle": {
+    "message": "Match to a Trakt show"
+  },
+  "onSite": {
+    "message": "On the site: $1"
+  },
+  "connectedAs": {
+    "message": "Connected to Trakt as $1."
+  },
+  "connected": {
+    "message": "Connected to Trakt."
+  },
+  "notConnected": {
+    "message": "Trakt is not connected."
+  },
+  "siteNotTracked": {
+    "message": "$1 is not tracked."
+  },
+  "addThisSite": {
+    "message": "Add this site"
+  },
+  "siteTracked": {
+    "message": "$1 is tracked."
+  },
+  "sitePaused": {
+    "message": "$1 is paused."
+  },
+  "siteNeedsPermission": {
+    "message": "$1 is waiting for your permission."
+  },
+  "pauseHere": {
+    "message": "Pause on this site"
+  },
+  "enableHere": {
+    "message": "Enable on this site"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "connectedNow": {
+    "message": "Trakt is connected. You can go back to your sites."
+  },
+  "errBadActivation": {
+    "message": "Invalid activation address."
+  },
+  "disconnected": {
+    "message": "Disconnected."
+  },
+  "enableSite": {
+    "message": "Enable $1"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "confirmDelete": {
+    "message": "Delete $1 and its show matches? Your Trakt history is not affected."
+  },
+  "permissionNeeded": {
+    "message": "permission needed"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "noSites": {
+    "message": "No sites yet."
+  },
+  "editSite": {
+    "message": "Edit $1"
+  },
+  "newSite": {
+    "message": "New site"
+  },
+  "testHint": {
+    "message": "Paste two addresses above to check the patterns."
+  },
+  "testSeriesOk": {
+    "message": "Series page recognised: $1"
+  },
+  "testSeriesBad": {
+    "message": "Series page not recognised."
+  },
+  "testEpisodeOk": {
+    "message": "Episode page recognised: $1, episode $2"
+  },
+  "testEpisodeSeasonOk": {
+    "message": "Episode page recognised: $1, episode $2, season $3 (unless this number is part of the title on Trakt)"
+  },
+  "testEpisodeBad": {
+    "message": "Episode page not recognised."
+  },
+  "testMismatch": {
+    "message": "The two pages do not give the same series."
+  },
+  "errNeedEpisodeUrl": {
+    "message": "Paste at least the address of an episode page."
+  },
+  "errBadUrl": {
+    "message": "Invalid address. Copy it in full, including https://."
+  },
+  "errNoDomain": {
+    "message": "Enter at least one domain."
+  },
+  "errBadDomain": {
+    "message": "One of the domains is invalid."
+  },
+  "errSeriesPattern": {
+    "message": "Series pattern: $1."
+  },
+  "errEpisodePattern": {
+    "message": "Episode pattern: $1."
+  },
+  "siteSaved": {
+    "message": "Site saved."
+  },
+  "siteSavedInactive": {
+    "message": "Site saved but inactive: Chrome did not get permission. Tick it to try again."
+  },
+  "mapSeason": {
+    "message": "season $1"
+  },
+  "mapSeasonFrom": {
+    "message": "season $1, from episode $2"
+  },
+  "forget": {
+    "message": "Forget"
+  },
+  "noMaps": {
+    "message": "None. Shows recognised automatically are not listed here."
+  },
+  "importDone": {
+    "message": "Import complete. Tick the sites that need permission."
+  },
+  "errNotBackup": {
+    "message": "This file is not a backup of this extension."
+  },
+  "cacheCleared": {
+    "message": "Cache cleared. Shows will be looked up again."
+  },
+  "accountTitle": {
+    "message": "Trakt account"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "setupIntro": {
+    "message": "You only do this once: Trakt asks for a free personal application key."
+  },
+  "setupStep1": {
+    "message": "Open $1, link your GitHub account if Trakt asks for it, then create an application (any name)."
+  },
+  "setupStep2": {
+    "message": "In “Redirect URI”, paste:"
+  },
+  "setupStep3": {
+    "message": "Copy the application’s “Client ID” and paste it here."
+  },
+  "deviceSignIn": {
+    "message": "Sign in with a code"
+  },
+  "deviceOpen": {
+    "message": "Open $1 and enter this code:"
+  },
+  "deviceWait": {
+    "message": "This page updates as soon as you approve."
+  },
+  "sitesTitle": {
+    "message": "Tracked sites"
+  },
+  "addSite": {
+    "message": "Add a site"
+  },
+  "exampleSeries": {
+    "message": "Address of a series page"
+  },
+  "exampleSeriesUrl": {
+    "message": "https://site.tv/anime/series-name/"
+  },
+  "exampleEpisode": {
+    "message": "Address of an episode page"
+  },
+  "exampleEpisodeUrl": {
+    "message": "https://site.tv/anime/series-name/series-name-10-vostfr/"
+  },
+  "exampleHint": {
+    "message": "Use an episode of the same series. The patterns below fill in by themselves."
+  },
+  "detect": {
+    "message": "Detect patterns"
+  },
+  "siteName": {
+    "message": "Site name"
+  },
+  "domains": {
+    "message": "Domains"
+  },
+  "domainsHint": {
+    "message": "Separated by commas. If the site changes address, edit it here: your matches are kept."
+  },
+  "seriesPattern": {
+    "message": "Series page pattern"
+  },
+  "episodePattern": {
+    "message": "Episode page pattern"
+  },
+  "patternHint": {
+    "message": "`{series}` series name, `{ep}` episode number, `{season}` season number, `{lang}` vostfr, vf, sub…, `{*}` anything. With `{*}-{ep}`, the last number is used. For a regular expression, start with `re:` and name the groups `(?<series>…)` and `(?<ep>…)`."
+  },
+  "animeSite": {
+    "message": "Anime site"
+  },
+  "animeHint": {
+    "message": "When titles are identical, prefer the anime over the live-action show."
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "mapsTitle": {
+    "message": "Shows matched by hand"
+  },
+  "mapsHint": {
+    "message": "Synced between your Chrome browsers signed in to the same Google account."
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupHint": {
+    "message": "The file contains your sites, your matches and your Client ID, but not your Trakt sign-in."
+  },
+  "export": {
+    "message": "Export"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "clearCache": {
+    "message": "Clear the cache"
+  },
+  "disclaimer": {
+    "message": "This extension uses Trakt but is not endorsed or certified by Trakt."
+  }
+}

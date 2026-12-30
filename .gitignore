@@ -1,0 +1,8 @@
+node_modules/
+*.zip
+*.pem
+.DS_Store
+
+# Personal data: extension backups, Trakt history
+/vu-pour-trakt*.json
+trakt-*.json

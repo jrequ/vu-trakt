@@ -1,0 +1,64 @@
+.vu-tick {
+  all: initial !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 7px 0 0 !important;
+  vertical-align: middle !important;
+  flex: none !important;
+  border: 2px solid #8b8b93 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  color: transparent !important;
+  font:
+    700 12px/1 system-ui,
+    sans-serif !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+/* zone de clic plus large que le dessin */
+.vu-tick::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: -7px !important;
+}
+.vu-tick svg {
+  width: 12px !important;
+  height: 12px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 3 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.vu-tick:hover {
+  border-color: #15803d !important;
+  color: #15803d !important;
+}
+.vu-tick:focus-visible {
+  outline: 2px solid #15803d !important;
+  outline-offset: 2px !important;
+}
+.vu-tick[data-s='seen'] {
+  background: #15803d !important;
+  border-color: #15803d !important;
+  color: #fff !important;
+}
+.vu-tick[data-s='unsure'],
+.vu-tick[data-s='unknown'] {
+  border-style: dashed !important;
+  border-color: #a16207 !important;
+  color: #a16207 !important;
+}
+.vu-tick[data-s='undo'] {
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
+  color: #fff !important;
+}
+.vu-tick[data-s='busy'] {
+  opacity: 0.45 !important;
+  cursor: progress !important;
+}

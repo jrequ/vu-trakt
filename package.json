@@ -1,0 +1,20 @@
+{
+  "name": "vu-pour-trakt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension: see and mark watched episodes on Trakt from the sites you choose.",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test tests/core.test.js tests/locales.test.js",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}
