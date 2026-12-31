@@ -254,16 +254,17 @@
     mark(g, [t.vuEp], s !== 'seen');
   }
 
-  async function mark(g, eps, seen) {
+  async function mark(g, eps, seen, confirmed) {
     g.pending = new Set([...(g.pending || []), ...eps]);
     widget.message = null;
     paint(g);
     try {
-      const data = await ask(request(g, { do: 'mark', eps, seen }));
+      const data = await ask(request(g, { do: 'mark', eps, seen, confirmed, shown: [...g.eps] }));
       g.data = { ...data, eps: { ...g.data?.eps, ...data.eps } };
       g.error = null;
     } catch (e) {
-      widget.message = e.message;
+      if (e.code === 'confirm') widget.askConfirm(g, eps, seen, e.message);
+      else widget.message = e.message;
     }
     for (const ep of eps) g.pending.delete(ep);
     paint(g);
@@ -290,20 +291,18 @@
   const onStorage = (changes, area) => {
     if (
       area === 'sync' &&
-      Object.keys(changes).some((k) => k.startsWith('site:') || k === 'language' || k === 'showFollow')
+      Object.keys(changes).some((k) => k.startsWith('site:') || ['language', 'showFollow', 'service'].includes(k))
     )
       start();
-    else if (state.site && area === 'sync' && Object.keys(changes).some((k) => k.startsWith(`map:${state.site.id}:`))) {
+    else if (state.site && area === 'sync') {
+      const mine = new RegExp(`^(?:al:)?map:${state.site.id}:`);
       for (const k of Object.keys(changes)) {
-        const g = state.groups.get(k.slice(`map:${state.site.id}:`.length));
+        const g = mine.test(k) && state.groups.get(k.replace(mine, ''));
         if (g) reload(g);
       }
-    } else if (
-      state.site &&
-      area === 'local' &&
-      changes.token &&
-      !!changes.token.newValue !== !!changes.token.oldValue
-    ) {
+    } else if (state.site && area === 'local') {
+      const token = changes.token || changes['al:token'];
+      if (!token || !!token.newValue === !!token.oldValue) return;
       state.blocker = null;
       reloadAll();
     }

@@ -297,6 +297,18 @@
     return null;
   }
 
+  // Services où chaque saison est une fiche à part : structure = la fiche, puis ses suites.
+  // Un numéro trop grand pour la fiche continue dans la suivante.
+  function resolveChain(mapping, structure, ep) {
+    let n = mapping.first - 1 + ep;
+    if (n < 1) return null;
+    for (const s of structure) {
+      if (n <= s.eps.length) return { s: s.n, e: n, entry: s.title, title: '', aired: s.eps[n - 1].a };
+      n -= s.eps.length;
+    }
+    return null;
+  }
+
   // Série suivie = au moins un épisode vu. 'behind' : un épisode déjà diffusé reste à voir après le dernier vu.
   // 'current' : à jour. null : pas commencée. seen : { 'saison:épisode': … }, eps : résultats de resolve().
   function followState(mapping, structure, eps, seen, now = Date.now()) {
@@ -351,6 +363,7 @@
     similarity,
     splitTitle,
     resolve,
+    resolveChain,
     followState,
     runs,
     placeSeason,

@@ -62,6 +62,7 @@
         if (this.view === 'pick' && this.root.querySelector('.panel.pick')) return;
         const kids = [];
         if (this.view === 'info' && this.group) kids.push(this.info(this.group, this.ep));
+        else if (this.view === 'confirm') kids.push(this.confirm());
         else if (this.view === 'pick')
           kids.push(
             globalThis.buildPicker(this.pick, {
@@ -85,7 +86,7 @@
                 'button',
                 { onclick: () => ask({ do: 'openOptions' }), title: state.blocker.message },
                 icon(HELP),
-                state.blocker.code === 'locked' ? tr('accountLocked') : tr('connectTrakt'),
+                state.blocker.code === 'locked' ? tr('accountLocked') : tr('connectService'),
               ),
             ),
           );
@@ -191,7 +192,7 @@
 
         if (!g.data.mapping.sure) return this.pill(assoc(), more);
         const eps = [...g.eps].sort((a, b) => a - b);
-        if (!eps.length) return this.pill(h('button', { onclick: toggle }, 'Trakt'), more);
+        if (!eps.length) return this.pill(h('button', { onclick: toggle }, tr('details')), more);
         const seen = eps.filter((e) => g.data.eps[e]?.seen);
         const last = seen.length ? seen[seen.length - 1] : -1;
         const next = eps.find((e) => e > last && !g.data.eps[e]?.seen);
@@ -243,7 +244,7 @@
             { class: 'head' },
             h(
               'a',
-              { class: 'title', href: `https://app.trakt.tv/shows/${m.show.slug}`, target: '_blank', rel: 'noopener' },
+              { class: 'title', href: g.data.link, target: '_blank', rel: 'noopener' },
               m.show.title + (m.show.year ? ` (${m.show.year})` : ''),
             ),
             this.x(),
@@ -252,9 +253,21 @@
             ? h(
                 'p',
                 { class: 'dim' },
-                e ? tr('onTrakt', e.s, e.e) + (e.title ? ` · ${e.title}` : '') : tr('episodeNotMapped', ep),
+                e?.entry
+                  ? tr('onServiceEntry', e.entry, e.e)
+                  : e
+                    ? tr('onService', e.s, e.e) + (e.title ? ` · ${e.title}` : '')
+                    : tr('episodeNotMapped', ep),
               )
-            : h('p', { class: 'dim' }, m.season === 'abs' ? tr('absolute') : tr('mappingInfo', m.season, m.first)),
+            : h(
+                'p',
+                { class: 'dim' },
+                m.season === 'abs'
+                  ? tr('absolute')
+                  : g.data.single
+                    ? tr('mappingInfoEntry', m.first)
+                    : tr('mappingInfo', m.season, m.first),
+              ),
           e?.seen && h('p', {}, date ? tr('watchedOn', date) : tr('watched')),
           err,
           !m.sure && h('div', { class: 'warn' }, tr('checkMatch')),
@@ -281,6 +294,37 @@
                 g.data.muted ? tr('followAgain') : tr('unfollow'),
               ),
             change(m.sure ? tr('changeShow') : tr('fix')),
+          ),
+        );
+      },
+
+      // Le service demande une confirmation : l'action toucherait d'autres épisodes que celui cliqué.
+      askConfirm(group, eps, seen, text) {
+        this.view = 'confirm';
+        this.group = group;
+        this.pending = { eps, seen, text };
+      },
+      confirm() {
+        const { eps, seen, text } = this.pending;
+        const g = this.group;
+        const close = () => {
+          this.close();
+          this.render();
+        };
+        const go = () => {
+          this.close();
+          mark(g, eps, seen, true);
+        };
+        return h(
+          'div',
+          { class: 'panel', role: 'alertdialog' },
+          h('div', { class: 'head' }, h('span', { class: 'title' }, g.data?.mapping?.show.title || g.slug), this.x()),
+          h('p', {}, text),
+          h(
+            'div',
+            { class: 'row' },
+            h('button', { class: 'b main', onclick: go }, tr('confirm')),
+            h('button', { class: 'b', onclick: close }, tr('cancel')),
           ),
         );
       },

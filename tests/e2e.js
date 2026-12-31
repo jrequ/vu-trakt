@@ -10,7 +10,7 @@ const path = require('path'),
 const X = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vu-'));
 fs.cpSync(SRC, X, { recursive: true });
 const P = 'http://127.0.0.1:9911';
-let f = X + '/lib/trakt.js';
+let f = X + '/services/trakt-api.js';
 fs.writeFileSync(
   f,
   fs.readFileSync(f, 'utf8').replace("'https://api.trakt.tv'", `'${P}'`).replace("'https://auth.trakt.tv'", `'${P}'`),

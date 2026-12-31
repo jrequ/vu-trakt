@@ -4,13 +4,17 @@
   let code = 'en';
   let messages = {};
   let loaded = null;
+  // Service actif : « {service} » est remplacé par son nom dans tous les textes.
+  const NAMES = { trakt: 'Trakt', anilist: 'AniList' };
+  let service = 'trakt';
 
   const read = async (c) => (await fetch(chrome.runtime.getURL(`_locales/${c}/messages.json`))).json();
   const direction = () => (['ar', 'fa', 'he', 'ur'].includes(code.split('_')[0]) ? 'rtl' : 'ltr');
 
   // « languageCode » est traduit dans chaque fichier : Chrome nous dit ainsi quelle langue il a retenue.
   async function load() {
-    const { language } = await chrome.storage.sync.get('language');
+    const { language, service: chosen } = await chrome.storage.sync.get(['language', 'service']);
+    service = Object.hasOwn(NAMES, chosen) ? chosen : 'trakt';
     const wanted = /^[a-z]{2,3}(_[A-Za-z0-9]+)?$/.test(language || '')
       ? language
       : chrome.i18n.getMessage('languageCode') || 'en';
@@ -21,17 +25,18 @@
       messages = { ...en, ...own }; // un texte pas encore traduit s'affiche en anglais
       loaded = wanted;
     }
-    return { code, messages };
+    return { code, messages, service };
   }
 
   // Les pages web ne peuvent pas lire les fichiers : elles reçoivent les textes du service worker.
   function use(data) {
-    ({ code, messages } = data);
+    ({ code, messages, service } = data);
   }
 
+  const text = (key) => messages[key]?.message.replaceAll('{service}', NAMES[service]);
+
   function tr(key, ...args) {
-    const text = messages[key]?.message;
-    return text === undefined ? key : text.replace(/\$([1-9])/g, (_, n) => args[n - 1] ?? '');
+    return (text(key) ?? key).replace(/\$([1-9])/g, (_, n) => args[n - 1] ?? '');
   }
 
   // data-i18n="clé" : remplit l'élément. $1, $2… y replacent ses enfants, et `texte` devient <code>.
@@ -43,7 +48,7 @@
     }
     for (const el of root.querySelectorAll('[data-i18n]')) {
       const kids = [...el.children];
-      const parts = (messages[el.dataset.i18n]?.message ?? el.dataset.i18n).split(/(\$[1-9]|`[^`]+`)/);
+      const parts = (text(el.dataset.i18n) ?? el.dataset.i18n).split(/(\$[1-9]|`[^`]+`)/);
       el.replaceChildren(
         ...parts.map((part) => {
           if (/^\$[1-9]$/.test(part)) return kids[part[1] - 1] ?? '';
@@ -71,5 +76,14 @@
     return Promise.all(codes.sort().map(async (c) => ({ code: c, name: (await read(c)).languageName?.message || c })));
   }
 
-  globalThis.VuI18n = { load, use, tr, apply, available, direction, lang: () => code.replace('_', '-') };
+  globalThis.VuI18n = {
+    load,
+    use,
+    tr,
+    apply,
+    available,
+    direction,
+    service: () => service,
+    lang: () => code.replace('_', '-'),
+  };
 })();

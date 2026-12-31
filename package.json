@@ -1,14 +1,14 @@
 {
   "name": "vu-pour-trakt",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "Chrome extension: see and mark watched episodes on Trakt from the sites you choose.",
+  "description": "Chrome extension: see and mark watched episodes on Trakt or AniList from the sites you choose.",
   "license": "MIT",
   "scripts": {
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "node --test tests/core.test.js tests/locales.test.js",
-    "test:e2e": "node tests/e2e.js"
+    "test:e2e": "node tests/e2e.js && node tests/e2e-anilist.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

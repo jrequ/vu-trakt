@@ -17,30 +17,51 @@
         ></label>
       </header>
 
+      <section>
+        <h2 data-i18n="serviceTitle"></h2>
+        <div class="row">
+          <label class="check"><input type="radio" name="service" value="trakt" /><span>Trakt</span></label>
+          <label class="check"><input type="radio" name="service" value="anilist" /><span>AniList</span></label>
+        </div>
+        <p data-service="trakt" data-i18n="serviceTrakt"></p>
+        <p data-service="anilist" data-i18n="serviceAnilist"></p>
+        <p class="dim" data-i18n="serviceSwitch"></p>
+      </section>
+
       <section id="account">
         <h2 data-i18n="accountTitle"></h2>
         <div id="connected" class="row" hidden>
           <p id="who"></p>
           <button id="logout" data-i18n="disconnect"></button>
         </div>
-        <div id="setup" style="display: flex; flex-direction: column; gap: 16px" hidden>
-          <p class="dim" data-i18n="setupIntro"></p>
-          <ol>
-            <li data-i18n="setupStep1">
-              <a href="https://developer.trakt.tv/apps" target="_blank" rel="noopener">developer.trakt.tv/apps</a>
-            </li>
-            <li>
-              <span data-i18n="setupStep2"></span> <code id="redirect"></code>
-              <button id="copy" class="link" data-i18n="copy"></button>
-            </li>
-            <li data-i18n="setupStep3"></li>
-          </ol>
-          <label class="field"
-            ><span>Client ID</span><input id="clientId" type="text" autocomplete="off" spellcheck="false"
-          /></label>
+        <div id="setup" class="stack" hidden>
+          <details id="ownApp">
+            <summary data-i18n="ownApp"></summary>
+            <div class="stack">
+              <p class="dim" data-i18n="setupIntro"></p>
+              <ol>
+                <li data-service="trakt" data-i18n="setupStep1">
+                  <a href="https://developer.trakt.tv/apps" target="_blank" rel="noopener">developer.trakt.tv/apps</a>
+                </li>
+                <li data-service="anilist" data-i18n="setupStep1Anilist">
+                  <a href="https://anilist.co/settings/developer" target="_blank" rel="noopener"
+                    >anilist.co/settings/developer</a
+                  >
+                </li>
+                <li>
+                  <span data-i18n="setupStep2"></span> <code id="redirect"></code>
+                  <button id="copy" class="link" data-i18n="copy"></button>
+                </li>
+                <li data-i18n="setupStep3"></li>
+              </ol>
+              <label class="field"
+                ><span>Client ID</span><input id="clientId" type="text" autocomplete="off" spellcheck="false"
+              /></label>
+            </div>
+          </details>
           <div class="row">
-            <button id="login" class="main" data-i18n="connectTrakt"></button>
-            <button id="device" class="link" data-i18n="deviceSignIn"></button>
+            <button id="login" class="main" data-i18n="connectService"></button>
+            <button id="device" class="link" data-service="trakt" data-i18n="deviceSignIn"></button>
           </div>
         </div>
         <div id="deviceBox" class="note" hidden>

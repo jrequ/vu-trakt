@@ -124,3 +124,17 @@ t('followed shows', () => {
   a.equal(f({ season: 'abs' }, [], { '1:12': 1 }), 'behind');
   a.equal(f({ season: 1, first: 7 }, [], { '1:6': 1 }), null); // vu dans la partie précédente
 });
+
+t('one entry per season', () => {
+  const mk = (n, title, count) => ({ n, title, eps: Array.from({ length: count }, (_, i) => ({ n: i + 1, a: null })) });
+  const chain = [mk(1, 'Foo 3', 12), mk(2, 'Foo 3 Part 2', 13)];
+  const r = (first, ep) => {
+    const x = C.resolveChain({ season: 1, first }, chain, ep);
+    return x && [x.s, x.e, x.entry];
+  };
+  a.deepEqual(r(1, 12), [1, 12, 'Foo 3']);
+  a.deepEqual(r(1, 13), [2, 1, 'Foo 3 Part 2']);
+  a.deepEqual(r(5, 1), [1, 5, 'Foo 3']);
+  a.equal(r(1, 0), null);
+  a.equal(r(1, 26), null);
+});

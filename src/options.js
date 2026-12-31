@@ -23,6 +23,13 @@ const readAll = async (prefix) => {
 };
 
 // ---------- Compte ----------
+// Clés de stockage du service actif. Trakt garde les siennes, sans préfixe.
+const isAniList = () => globalThis.VuI18n.service() === 'anilist';
+const keys = () => {
+  const p = isAniList() ? 'al:' : '';
+  return { clientId: `${p}clientId`, map: `${p}map:` };
+};
+
 async function account() {
   let a;
   try {
@@ -33,11 +40,14 @@ async function account() {
   }
   $('connected').hidden = !a.connected;
   $('setup').hidden = a.connected;
+  $('redirect').textContent = a.redirect || '';
+  $('ownApp').open = !a.hasDefaultClientId;
   $('who').textContent = a.user ? tr('connectedAs', a.user) : tr('connected');
-  if (a.clientId && !$('clientId').value) $('clientId').value = a.clientId;
+  const own = await chrome.storage.sync.get(keys().clientId);
+  if (!$('clientId').value) $('clientId').value = own[keys().clientId] || '';
   if (a.expired) say('accountMsg', tr('errSessionExpired'), 'warn');
 }
-const saveClient = () => chrome.storage.sync.set({ clientId: $('clientId').value.trim() });
+const saveClient = () => chrome.storage.sync.set({ [keys().clientId]: $('clientId').value.trim() });
 $('clientId').onchange = saveClient;
 $('copy').onclick = async () => {
   await navigator.clipboard.writeText($('redirect').textContent);
@@ -126,7 +136,11 @@ async function sites() {
       const del = el('button', { type: 'button', textContent: tr('delete') });
       del.onclick = async () => {
         if (!confirm(tr('confirmDelete', s.name))) return;
-        const linked = [...(await readAll(`map:${s.id}:`)), ...(await readAll(`mute:${s.id}:`))].map(([k]) => k);
+        const linked = [
+          ...(await readAll(`map:${s.id}:`)),
+          ...(await readAll(`al:map:${s.id}:`)),
+          ...(await readAll(`mute:${s.id}:`)),
+        ].map(([k]) => k);
         await chrome.storage.sync.remove([key, ...linked]);
         chrome.permissions.remove({ origins: origins(s.hosts) }).catch(() => {});
       };
@@ -273,18 +287,20 @@ $('editor').onsubmit = async (ev) => {
 
 // ---------- Associations ----------
 async function maps() {
-  const [list, siteList] = await Promise.all([readAll('map:'), readAll('site:')]);
+  const [list, siteList] = await Promise.all([readAll(keys().map), readAll('site:')]);
   const names = Object.fromEntries(siteList.map(([, s]) => [s.id, s.name]));
   $('maps').replaceChildren(
     ...(list.length
       ? list.map(([k, m]) => {
-          const [, siteId, ...rest] = k.split(':');
+          const [siteId, ...rest] = k.slice(keys().map.length).split(':');
           const place =
             m.season === 'abs'
               ? tr('absolute')
-              : m.first > 1
-                ? tr('mapSeasonFrom', m.season, m.first)
-                : tr('mapSeason', m.season);
+              : isAniList()
+                ? tr('mapEntry', m.first)
+                : m.first > 1
+                  ? tr('mapSeasonFrom', m.season, m.first)
+                  : tr('mapSeason', m.season);
           return el(
             'div',
             { className: 'item' },
@@ -332,19 +348,24 @@ $('file').onchange = async () => {
       !C.validatePattern(s.seriesPattern) &&
       !C.validatePattern(s.episodePattern, true);
     const okMap = (m) =>
-      m && m.show && m.show.trakt && (m.season === 'abs' || Number.isInteger(m.season)) && Number.isInteger(m.first);
+      m &&
+      m.show &&
+      (m.show.trakt || m.show.id) &&
+      (m.season === 'abs' || Number.isInteger(m.season)) &&
+      Number.isInteger(m.first);
     const clean = Object.fromEntries(
       Object.entries(data).filter(
         ([k, v]) =>
           (k.startsWith('site:') && okSite(v)) ||
-          (k.startsWith('map:') && okMap(v)) ||
+          (/^(al:)?map:/.test(k) && okMap(v)) ||
           (k.startsWith('mute:') && v === true) ||
           (k === 'showFollow' && typeof v === 'boolean') ||
-          (k === 'clientId' && typeof v === 'string'),
+          (k === 'service' && ['trakt', 'anilist'].includes(v)) ||
+          (['clientId', 'al:clientId'].includes(k) && typeof v === 'string'),
       ),
     );
     await chrome.storage.sync.set(clean);
-    if (clean.clientId) $('clientId').value = clean.clientId;
+    if (clean[keys().clientId]) $('clientId').value = clean[keys().clientId];
     say('saveMsg', tr('importDone'), 'ok');
   } catch {
     say('saveMsg', tr('errNotBackup'), 'err');
@@ -356,7 +377,7 @@ $('purge').onclick = async () => {
 };
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && changes.language) location.reload();
+  if (area === 'sync' && (changes.language || changes.service)) location.reload();
   else if (area === 'sync') {
     sites();
     maps();
@@ -383,9 +404,12 @@ async function init() {
   document.title = `${tr('settings')} · ${tr('appName')}`;
   languages();
   $('showFollow').checked = (await chrome.storage.sync.get('showFollow')).showFollow !== false;
-  ask({ do: 'redirect' }).then((u) => {
-    $('redirect').textContent = u;
-  });
+  const service = globalThis.VuI18n.service();
+  for (const e of document.querySelectorAll('[data-service]')) e.hidden = e.dataset.service !== service;
+  for (const r of document.querySelectorAll('[name=service]')) {
+    r.checked = r.value === service;
+    r.onchange = () => chrome.storage.sync.set({ service: r.value });
+  }
   account();
   sites().then(() => {
     const add = new URLSearchParams(location.hash.slice(1)).get('add');

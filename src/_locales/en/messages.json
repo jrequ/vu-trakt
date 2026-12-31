@@ -6,10 +6,10 @@
     "message": "English"
   },
   "appName": {
-    "message": "Vu! for Trakt"
+    "message": "Vu!"
   },
   "appDescription": {
-    "message": "See and mark watched episodes on Trakt, right from the sites you choose."
+    "message": "See and mark watched episodes on Trakt or AniList, right from the sites you choose."
   },
   "settings": {
     "message": "Settings"
@@ -24,37 +24,37 @@
     "message": "This site is no longer in your settings."
   },
   "errPickShow": {
-    "message": "Pick the matching Trakt show first."
+    "message": "Pick the matching {service} show first."
   },
   "errEpisodeMissing": {
-    "message": "This episode does not exist on Trakt (yet) for this season."
+    "message": "This episode does not exist on {service} (yet) for this season."
   },
   "errEpisodeNotFound": {
-    "message": "Trakt could not find this episode."
+    "message": "{service} could not find this episode."
   },
   "errOffline": {
-    "message": "Trakt cannot be reached. Check your internet connection."
+    "message": "{service} cannot be reached. Check your internet connection."
   },
   "errNoClientId": {
-    "message": "Paste your Trakt Client ID first."
+    "message": "Paste your {service} Client ID first."
   },
   "errSignInStopped": {
-    "message": "Sign-in was interrupted. If Trakt showed an error, check the Client ID and the redirect URL. ($1)"
+    "message": "Sign-in was interrupted. If {service} showed an error, check the Client ID and the redirect URL. ($1)"
   },
   "errSignInInvalid": {
     "message": "Invalid sign-in response. Try again."
   },
   "errDenied": {
-    "message": "Access was denied on Trakt."
+    "message": "Access was denied on {service}."
   },
   "errNoCode": {
-    "message": "Trakt did not return a code."
+    "message": "{service} did not return a code."
   },
   "errSignInRefused": {
-    "message": "Trakt refused the sign-in: $1."
+    "message": "{service} refused the sign-in: $1."
   },
   "errClientIdRefused": {
-    "message": "Trakt refused this Client ID (error $1)."
+    "message": "{service} refused this Client ID (error $1)."
   },
   "errCodeUnknown": {
     "message": "Unknown code. Start again."
@@ -65,32 +65,32 @@
   "errCodeExpired": {
     "message": "Code expired. Start again."
   },
-  "errTrakt": {
-    "message": "Trakt returned an error ($1)."
+  "errService": {
+    "message": "{service} returned an error ($1)."
   },
   "errNotConnected": {
-    "message": "Connect your Trakt account."
+    "message": "Connect your {service} account."
   },
   "errSessionExpired": {
-    "message": "Your Trakt session has expired. Sign in again."
+    "message": "Your {service} session has expired. Sign in again."
   },
   "errUnavailable": {
-    "message": "Trakt is unavailable (error $1)."
+    "message": "{service} is unavailable (error $1)."
   },
   "errRateLimit": {
-    "message": "Too many requests to Trakt. Try again in $1 s."
+    "message": "Too many requests to {service}. Try again in $1 s."
   },
   "errAppRefused": {
-    "message": "Trakt refuses this application. Check the Client ID."
+    "message": "{service} refuses this application. Check the Client ID."
   },
   "errNotFound": {
-    "message": "Not found on Trakt."
+    "message": "Not found on {service}."
   },
   "errAccountLimit": {
-    "message": "Your Trakt account limit has been reached."
+    "message": "Your {service} account limit has been reached."
   },
   "errLocked": {
-    "message": "Your Trakt account is locked. Contact Trakt."
+    "message": "Your {service} account is locked. Contact {service}."
   },
   "errWildcard": {
     "message": "unknown wildcard $1"
@@ -126,7 +126,7 @@
     "message": "Episode $1 watched. Click to remove."
   },
   "tickUndo": {
-    "message": "Click again to remove it from your Trakt history."
+    "message": "Click again to remove it from your {service} history."
   },
   "tickUnseen": {
     "message": "Mark episode $1 as watched."
@@ -135,13 +135,13 @@
     "message": "Show to confirm. Click to check."
   },
   "tickUnknown": {
-    "message": "Episode or show not found on Trakt. Click to match it."
+    "message": "Episode or show not found on {service}. Click to match it."
   },
   "accountLocked": {
-    "message": "Trakt account locked"
+    "message": "{service} account locked"
   },
-  "connectTrakt": {
-    "message": "Connect Trakt"
+  "connectService": {
+    "message": "Connect {service}"
   },
   "close": {
     "message": "Close"
@@ -177,22 +177,22 @@
     "message": "Go to episode $1"
   },
   "noMatch": {
-    "message": "No matching show found on Trakt. Pick it once and the extension will remember it."
+    "message": "No matching show found on {service}. Pick it once and the extension will remember it."
   },
   "findShow": {
     "message": "Find the show"
   },
-  "onTrakt": {
-    "message": "On Trakt: season $1, episode $2"
+  "onService": {
+    "message": "On {service}: season $1, episode $2"
   },
   "episodeNotMapped": {
-    "message": "Episode $1 does not exist on Trakt (yet) with this match."
+    "message": "Episode $1 does not exist on {service} (yet) with this match."
   },
   "absolute": {
     "message": "Continuous numbering"
   },
   "mappingInfo": {
-    "message": "Episode 1 on the site = season $1, episode $2 on Trakt"
+    "message": "Episode 1 on the site = season $1, episode $2 on {service}"
   },
   "watchedOn": {
     "message": "Watched on $1."
@@ -222,19 +222,19 @@
     "message": "Fix it"
   },
   "searchPlaceholder": {
-    "message": "Title or Trakt link"
+    "message": "Title or {service} link"
   },
   "searching": {
     "message": "Searching…"
   },
   "noResult": {
-    "message": "No results. Try the English or Japanese title, or paste the show’s Trakt link."
+    "message": "No results. Try the English or Japanese title, or paste the show’s {service} link."
   },
   "loadingSeasons": {
     "message": "Loading seasons…"
   },
   "noEpisodes": {
-    "message": "Trakt has no episodes for this show yet."
+    "message": "{service} has no episodes for this show yet."
   },
   "specials": {
     "message": "Specials ($1 ep.)"
@@ -243,7 +243,7 @@
     "message": "Season $1 ($2 ep.)"
   },
   "firstHint": {
-    "message": "Useful when Trakt groups several seasons into one"
+    "message": "Useful when {service} groups several seasons into one"
   },
   "firstEpisode": {
     "message": "Episode 1 on the site ="
@@ -252,28 +252,28 @@
     "message": "Episode $1 on the site → season $2, episode $3"
   },
   "previewMissing": {
-    "message": "Episode $1 on the site → not found on Trakt"
+    "message": "Episode $1 on the site → not found on {service}"
   },
-  "seasonOnTrakt": {
-    "message": "Season on Trakt"
+  "seasonOnService": {
+    "message": "Season on {service}"
   },
   "save": {
     "message": "Save"
   },
   "pickerTitle": {
-    "message": "Match to a Trakt show"
+    "message": "Match to a {service} show"
   },
   "onSite": {
     "message": "On the site: $1"
   },
   "connectedAs": {
-    "message": "Connected to Trakt as $1."
+    "message": "Connected to {service} as $1."
   },
   "connected": {
-    "message": "Connected to Trakt."
+    "message": "Connected to {service}."
   },
   "notConnected": {
-    "message": "Trakt is not connected."
+    "message": "{service} is not connected."
   },
   "siteNotTracked": {
     "message": "$1 is not tracked."
@@ -303,7 +303,7 @@
     "message": "Copy"
   },
   "connectedNow": {
-    "message": "Trakt is connected. You can go back to your sites."
+    "message": "{service} is connected. You can go back to your sites."
   },
   "errBadActivation": {
     "message": "Invalid activation address."
@@ -318,7 +318,7 @@
     "message": "Delete"
   },
   "confirmDelete": {
-    "message": "Delete $1 and its show matches? Your Trakt history is not affected."
+    "message": "Delete $1 and its show matches? Your {service} history is not affected."
   },
   "permissionNeeded": {
     "message": "permission needed"
@@ -348,7 +348,7 @@
     "message": "Episode page recognised: $1, episode $2"
   },
   "testEpisodeSeasonOk": {
-    "message": "Episode page recognised: $1, episode $2, season $3 (unless this number is part of the title on Trakt)"
+    "message": "Episode page recognised: $1, episode $2, season $3 (unless this number is part of the title on {service})"
   },
   "testEpisodeBad": {
     "message": "Episode page not recognised."
@@ -402,19 +402,19 @@
     "message": "Cache cleared. Shows will be looked up again."
   },
   "accountTitle": {
-    "message": "Trakt account"
+    "message": "{service} account"
   },
   "disconnect": {
     "message": "Disconnect"
   },
   "setupIntro": {
-    "message": "You only do this once: Trakt asks for a free personal application key."
+    "message": "You only do this once: {service} asks for a free personal application key."
   },
   "setupStep1": {
     "message": "Open $1, link your GitHub account if Trakt asks for it, then create an application (any name)."
   },
   "setupStep2": {
-    "message": "In “Redirect URI”, paste:"
+    "message": "In the redirect URL field, paste:"
   },
   "setupStep3": {
     "message": "Copy the application’s “Client ID” and paste it here."
@@ -489,7 +489,7 @@
     "message": "Backup"
   },
   "backupHint": {
-    "message": "The file contains your sites, your matches and your Client ID, but not your Trakt sign-in."
+    "message": "The file contains your sites, your matches and your Client ID, but not your {service} sign-in."
   },
   "export": {
     "message": "Export"
@@ -501,7 +501,7 @@
     "message": "Clear the cache"
   },
   "disclaimer": {
-    "message": "This extension uses Trakt but is not endorsed or certified by Trakt."
+    "message": "This extension uses Trakt and AniList but is not endorsed or certified by either of them."
   },
   "followBehind": {
     "message": "Following: there are episodes left to watch"
@@ -523,5 +523,47 @@
   },
   "showFollowHint": {
     "message": "A bookmark next to the title once you have watched an episode: filled if some are left, empty if you are up to date."
+  },
+  "serviceTitle": {
+    "message": "Service"
+  },
+  "serviceTrakt": {
+    "message": "One entry per episode, with its date. Series and anime."
+  },
+  "serviceAnilist": {
+    "message": "Anime only. AniList keeps a single counter per season: ticking episode 10 means “watched up to 10”."
+  },
+  "serviceSwitch": {
+    "message": "Changing service keeps your sites and settings. Your history is neither deleted nor copied to the other service."
+  },
+  "ownApp": {
+    "message": "Use my own application"
+  },
+  "setupStep1Anilist": {
+    "message": "Open $1 and create an application (any name)."
+  },
+  "errClientIdNumber": {
+    "message": "The AniList Client ID is a number. Do not paste the secret."
+  },
+  "confirmCounterUp": {
+    "message": "{service} only keeps a counter: episodes $1 to $2 will all be marked as watched."
+  },
+  "confirmCounterDown": {
+    "message": "{service} only keeps a counter: episodes $1 to $2 will all be marked as not watched."
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "previewEntry": {
+    "message": "Episode $1 on the site → $2, episode $3"
+  },
+  "onServiceEntry": {
+    "message": "On {service}: $1, episode $2"
+  },
+  "mappingInfoEntry": {
+    "message": "Episode 1 on the site = episode $1 on {service}"
+  },
+  "mapEntry": {
+    "message": "from episode $1"
   }
 }

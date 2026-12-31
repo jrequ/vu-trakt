@@ -35,7 +35,7 @@
                       choose(s, true);
                     },
                   },
-                  `${s.title}${s.year ? ` (${s.year})` : ''}`,
+                  `${s.title}${s.year || s.format ? ` (${[s.year, s.format].filter(Boolean).join(', ')})` : ''}`,
                 ),
               )
             : [h('p', { class: 'dim' }, tr('noResult'))]),
@@ -46,15 +46,21 @@
     };
     const choose = async (show, fresh) => {
       results.replaceChildren(h('p', { class: 'dim' }, tr('loadingSeasons')));
-      let struct;
+      let struct, single;
       try {
-        struct = await ask({ do: 'structure', id: show.trakt });
+        ({ seasons: struct, single } = await ask({ do: 'structure', show }));
       } catch (e) {
         fail(e);
         return;
       }
-      const { anime, ...info } = show;
-      const place = fresh || p.season === null ? C.placeSeason(struct, p.guess, p.part) : p;
+      const { anime, format, ...info } = show;
+      const place = single
+        ? fresh
+          ? null
+          : p
+        : fresh || p.season === null
+          ? C.placeSeason(struct, p.guess, p.part)
+          : p;
       const seasons = struct.filter((s) => s.n > 0).concat(struct.filter((s) => s.n === 0));
       if (!seasons.length) {
         results.replaceChildren(h('p', { class: 'err' }, tr('noEpisodes')));
@@ -70,7 +76,7 @@
         h('option', { value: 'abs' }, tr('absolute')),
       );
       const first = h('input', { type: 'number', min: '1', value: 1 });
-      const firstLabel = h('label', { title: tr('firstHint') }, tr('firstEpisode'), first);
+      const firstLabel = h('label', { title: single ? null : tr('firstHint') }, tr('firstEpisode'), first);
       const preview = h('p', { class: 'dim', 'aria-live': 'polite' });
       const mapping = () => ({
         season: sel.value === 'abs' ? 'abs' : +sel.value,
@@ -81,10 +87,12 @@
         const m = mapping();
         firstLabel.style.visibility = m.season === 'abs' ? 'hidden' : 'visible';
         const ep = p.ep || 1;
-        const e = C.resolve(m, struct, ep);
-        preview.textContent = e
-          ? tr('preview', ep, e.s, e.e) + (e.title ? ` · ${e.title}` : '')
-          : tr('previewMissing', ep);
+        const e = (single ? C.resolveChain : C.resolve)(m, struct, ep);
+        preview.textContent = e?.entry
+          ? tr('previewEntry', ep, e.entry, e.e)
+          : e
+            ? tr('preview', ep, e.s, e.e) + (e.title ? ` · ${e.title}` : '')
+            : tr('previewMissing', ep);
       };
       if (place) {
         sel.value = String(place.season);
@@ -99,7 +107,7 @@
       first.addEventListener('input', show1);
       show1();
       setup.replaceChildren(
-        h('div', { class: 'two' }, h('label', {}, tr('seasonOnTrakt'), sel), firstLabel),
+        h('div', { class: 'two' }, !single && h('label', {}, tr('seasonOnService'), sel), firstLabel),
         preview,
         h(
           'div',

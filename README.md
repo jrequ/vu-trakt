@@ -1,12 +1,12 @@
-# Vu! for Trakt
+# Vu!
 
-A Chrome extension that shows and marks watched episodes on [Trakt](https://app.trakt.tv), right from the sites you choose. (_Vu_ is French for “seen”.)
+A Chrome extension that shows and marks watched episodes on [Trakt](https://app.trakt.tv) or [AniList](https://anilist.co), right from the sites you choose. (_Vu_ is French for “seen”.)
 
 - **In lists:** a checkbox next to each episode, ticked when you have watched it.
 - **On an episode page:** a button in the bottom right corner to mark it as watched, mark “1 to N”, or remove it.
 - **On a series page:** your progress and a link to the next episode.
 - **At a glance:** a bookmark next to the title of each show you follow, filled when episodes are left to watch and empty when you are up to date. You can hide it for one show or turn it off in the settings.
-- **On all your devices:** your history is stored in your Trakt account.
+- **On all your devices:** your history is stored in your Trakt or AniList account.
 - **In your language:** English and French are included, and [adding another](#add-a-language) takes one file.
 
 No site is included: you add your own by pasting the address of a series and of one of its episodes.
@@ -17,15 +17,29 @@ No site is included: you add your own by pasting the address of a series and of 
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the `src` folder.
 
-## Connect to Trakt
+## Choose a service
 
-Each user creates their own Trakt application (free, a verified GitHub account is required):
+Pick Trakt or AniList at the top of the settings. One is active at a time.
 
-1. Create an application on [developer.trakt.tv/apps](https://developer.trakt.tv/apps).
-2. Paste the redirect URL shown in the extension settings into it.
-3. Copy the **Client ID** into the settings, then click **Connect Trakt**.
+|                  | Trakt                   | AniList                                     |
+| ---------------- | ----------------------- | ------------------------------------------- |
+| Content          | Series and anime        | Anime only                                  |
+| Watched episodes | Each one, with its date | One counter per season (“watched up to 10”) |
+| Seasons          | Grouped under one show  | One entry per season                        |
 
-Sign-in uses PKCE, so no Client Secret is needed.
+With AniList, ticking an episode further ahead (or unticking an earlier one) also changes the episodes in between, so the extension asks you to confirm first.
+
+Switching keeps your sites and settings. Shows matched by hand and the Client ID are kept separately for each service. Your history is neither deleted nor copied to the other service.
+
+## Connect your account
+
+Unless a Client ID is [included in the extension](#include-a-client-id), each user creates their own free application:
+
+1. Create an application on [developer.trakt.tv/apps](https://developer.trakt.tv/apps) (a verified GitHub account is required) or [anilist.co/settings/developer](https://anilist.co/settings/developer).
+2. Paste the redirect URL shown in the extension settings into it. It is different for each service.
+3. Copy the **Client ID** into the settings, then connect.
+
+No Client Secret is needed, so never paste one.
 
 ## Add a site
 
@@ -52,9 +66,9 @@ For a regular expression, start with `re:` and name the groups `(?<series>…)`,
 | Series  | `/anime/{series}/`                    | `https://example.com/anime/my-series-2/`                       |
 | Episode | `/anime/{series}/{*}-{ep}-{lang}{*}/` | `https://example.com/anime/my-series-2/my-series-2-10-vostfr/` |
 
-This is episode 10: `{*}-{ep}` takes the last number before the language. The 2 is read as a season, unless a show on Trakt has exactly that title.
+This is episode 10: `{*}-{ep}` takes the last number before the language. The 2 is read as a season, unless a show has exactly that title.
 
-## Matching with Trakt
+## Matching shows
 
 The extension looks up the show by title, then works out the season. When it is not sure, the checkbox shows “?” and nothing is saved until you confirm. Use **⋯ > Change the show** to pick the show, the season and the number of the first episode.
 
@@ -71,9 +85,9 @@ Partial translations work: missing texts are shown in English. Run `npm test` to
 
 ## Data
 
-- Trakt token and cache: stored locally in the browser.
+- Account token and cache: stored locally in the browser.
 - Sites, matches, language and Client ID: synced by Chrome if sync is on.
-- No server in between: the extension itself only contacts `api.trakt.tv` and `auth.trakt.tv`.
+- No server in between: the extension itself only contacts `api.trakt.tv` and `auth.trakt.tv`, or `graphql.anilist.co`.
 
 The settings backup contains your Client ID, so do not publish it.
 
@@ -85,20 +99,25 @@ npm run lint
 npm test
 
 npx playwright install chromium
-npm run test:e2e   # the real extension in Chromium, with a fake Trakt server
+npm run test:e2e   # the real extension in Chromium, with fake Trakt and AniList servers
 ```
 
-| Path                | Role                                             |
-| ------------------- | ------------------------------------------------ |
-| `src/_locales/`     | one folder per language                          |
-| `src/lib/core.js`   | URL patterns, titles, numbering (pure functions) |
-| `src/lib/i18n.js`   | language choice and translated texts             |
-| `src/lib/trakt.js`  | sign-in and Trakt API calls                      |
-| `src/background.js` | service worker: matching, cache, history         |
-| `src/content/`      | checkboxes and button shown in pages             |
+| Path                | Role                                                  |
+| ------------------- | ----------------------------------------------------- |
+| `src/_locales/`     | one folder per language                               |
+| `src/lib/core.js`   | URL patterns, titles, numbering (pure functions)      |
+| `src/lib/i18n.js`   | language choice and translated texts                  |
+| `src/services/`     | one file per service (Trakt, AniList), same interface |
+| `src/config.js`     | Client IDs included in the extension                  |
+| `src/background.js` | service worker: matching, cache, history              |
+| `src/content/`      | checkboxes and button shown in pages                  |
+
+### Include a Client ID
+
+If you distribute the extension, you can put your own Client IDs in `src/config.js`. Users then only have to click **Connect**. A Client ID is not secret, but check the terms of each service first: a Trakt application stays limited to a few invited people until Trakt grants it Production access.
 
 The `key` in the manifest is a public key. It keeps the extension ID, and so the redirect URL, the same on every machine.
 
 ## License
 
-[MIT](LICENSE). This project uses Trakt but is not endorsed or certified by Trakt.
+[MIT](LICENSE). This project uses Trakt and AniList but is not endorsed or certified by either of them.
