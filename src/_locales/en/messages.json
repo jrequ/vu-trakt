@@ -528,10 +528,10 @@
     "message": "Service"
   },
   "serviceTrakt": {
-    "message": "One entry per episode, with its date. Series and anime."
+    "message": "Best if you also watch regular series, or want to keep each watched episode with its date."
   },
   "serviceAnilist": {
-    "message": "Anime only. AniList keeps a single counter per season: ticking episode 10 means “watched up to 10”."
+    "message": "Best if you only watch anime and just want to know where you are. Seasons usually match the site better, so there is less to fix. One counter per season: ticking episode 10 means “watched up to 10”."
   },
   "serviceSwitch": {
     "message": "Changing service keeps your sites and settings. Your history is neither deleted nor copied to the other service."

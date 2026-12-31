@@ -528,10 +528,10 @@
     "message": "Service"
   },
   "serviceTrakt": {
-    "message": "Un visionnage par épisode, avec sa date. Séries et animes."
+    "message": "À choisir si vous regardez aussi des séries classiques, ou si vous voulez garder chaque épisode vu avec sa date."
   },
   "serviceAnilist": {
-    "message": "Animes seulement. AniList garde un seul compteur par saison : cocher l’épisode 10 veut dire « vu jusqu’au 10 »."
+    "message": "À choisir si vous ne regardez que des animes et voulez juste savoir où vous en êtes. Les saisons correspondent souvent mieux à celles du site, donc moins de corrections. Un seul compteur par saison : cocher l’épisode 10 veut dire « vu jusqu’au 10 »."
   },
   "serviceSwitch": {
     "message": "Changer de service garde vos sites et vos réglages. Votre historique n’est ni supprimé, ni copié sur l’autre service."

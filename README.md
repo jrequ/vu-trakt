@@ -21,6 +21,9 @@ No site is included: you add your own by pasting the address of a series and of 
 
 Pick Trakt or AniList at the top of the settings. One is active at a time.
 
+- **AniList** if you only watch anime and just want to know where you are. Seasons usually match the site better, so there is less to fix.
+- **Trakt** if you also watch regular series, or want to keep each watched episode with its date.
+
 |                  | Trakt                   | AniList                                     |
 | ---------------- | ----------------------- | ------------------------------------------- |
 | Content          | Series and anime        | Anime only                                  |
